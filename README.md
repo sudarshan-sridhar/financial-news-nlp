@@ -128,6 +128,8 @@ src/
   ectsum_bart_v2.py          long-input (salient sentences) and decoding ablations
   fpb_heldout_fiqa.py        FiQA headline held-out check for all sentiment models
 results/                     one JSON (and prediction file) per experiment; every number above comes from here
+docs/                        docx builders for the checkpoint memos and the Google Docs sync helpers
+reports/                     checkpoint memos as PDF
 tools/build_readme.py        regenerates this README from results/
 ```
 
@@ -163,6 +165,7 @@ All seeds are fixed at 42. Model weights are written to `runs/` and are not comm
 | 2026-11-25 | Add normalised number-support check for generated summaries |
 | 2026-11-26 | Long-input and decoding ablations: salient-sentence input halves unsupported numbers |
 | 2026-11-27 | Seed robustness and FiQA held-out check for the sentiment models |
+| 2026-11-28 | Add checkpoint memo builders and the three checkpoint reports |
 
 ## Team
 
