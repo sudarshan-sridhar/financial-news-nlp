@@ -1,0 +1,27 @@
+Team BART Street: Raima Arif, Sudarshan Sridhar, Firas Abueida
+CIS 511 Final Project: Domain-Specific Financial News Summarization and Aspect-Based Event Extraction
+
+DATA ACCESS AND PREPARATION
+
+1. ECTSum (summarization)                         NOT included, public link
+   Source   https://github.com/rajdeep345/ECTSum  (Mukherjee et al., EMNLP 2022), licence GPL-3.0
+   Get it   git clone https://github.com/rajdeep345/ECTSum data/ectsum/ECTSum
+   Used     data/ectsum/ECTSum/data/final/{train,val,test}/ects (transcripts) and gt_summaries (references)
+   Split    released split, unchanged: 1,681 train / 249 validation / 495 test
+   Why not included: 2,425 transcript and summary pairs under a separate licence; the clone is one command.
+
+2. Financial PhraseBank (sentiment)               INCLUDED in data/fpb
+   Source   Malo et al. (2014), mirrored at https://huggingface.co/datasets/takala/financial_phrasebank,
+            licence CC BY-NC-SA 3.0 (non-commercial)
+   Files    sentences_50agree.csv, sentences_66agree.csv, sentences_75agree.csv, sentences_allagree.csv
+   Rebuild  python code/src/fpb_download.py data/fpb
+   Used     sentences_75agree.csv (3,453 sentences; 5 exact duplicates removed, leaving 3,448)
+   Split    data/fpb/split_seed42.json holds the row indices: 2,758 train / 345 dev / 345 test (stratified, seed 42)
+
+3. FiQA 2018 task 1 headlines (held-out check)    INCLUDED in data/fiqa
+   Source   Maia et al. (2018), mirrored at https://huggingface.co/datasets/pauri32/fiqa-2018
+   Files    train.csv, validation.csv, test.csv (all three are used only for testing)
+   Prepare  the script keeps rows with format = headline, removes duplicate sentences (436 remain), and maps the
+            sentiment score to three classes with a threshold of plus or minus 0.2 (0.1 for the second run)
+
+No private or personal data is used. All three datasets are public research releases and are cited in the report.

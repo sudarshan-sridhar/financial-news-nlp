@@ -92,6 +92,8 @@ if ect:
         w(f"> **Finding.** Fine-tuned BART more than triples the extractive ROUGE, but {round(100*fc['head']['summary']['share_docs'])}% of its summaries contain a number that is not in the transcript. The model learned the ECTSum reference template (\"... versus refinitiv ibes estimate of ...\") and fills it with invented figures.\n")
     elif bart:
         w(f"> **Finding.** Fine-tuned BART-base more than triples every ROUGE score of the best extractive baseline. Whether those summaries are *factually* right is the next question (see the factual check below once it lands).\n")
+    if os.path.exists("figures/fig2_rouge_vs_support.png"):
+        w("![ROUGE-L and unsupported-number rate per system](figures/fig2_rouge_vs_support.png)\n")
     if sw and "sweep_val100" in sw:
         w("<details><summary>Decoding grid (validation, 100 docs): longer outputs raise ROUGE-1 and lower ROUGE-2</summary>\n")
         w("| min new tokens | length penalty | R-1 | R-2 | R-L | words |")
@@ -124,6 +126,8 @@ if fpb:
     w("")
     if fin:
         w("> **Caveat.** The released FinBERT checkpoint was itself fine-tuned on Financial PhraseBank, so its row is not a clean held-out number. The TF-IDF model is the honest baseline; the fine-tuned model on our own split is the main result.\n")
+    if os.path.exists("figures/fig4_sentiment_domain.png"):
+        w("![Sentiment macro-F1 in domain and held out](figures/fig4_sentiment_domain.png)\n")
     if fiqa:
         w("### Held-out check on FiQA headlines (never seen by any model)\n")
         w("| Model | Accuracy | Macro-F1 |")
@@ -142,6 +146,10 @@ if ev:
     for k, v in sorted(ev["event_counts"].items(), key=lambda x: -x[1]):
         w(f"| {k.replace('_', ' ')} | {v} |")
     w(f"\nTagger fires on {ev['sentences_with_any_event']} of {ev['n_test']} sentences; NER finds an organisation in {ev['sentences_with_org']}. Manual review of 53 tagged sentences gives precision 0.57 overall (0.86 financing, 0.80 acquisition, 0.70 earnings, 0.40 contract and guidance, 0.17 management change); estimated recall 0.71.\n")
+
+if os.path.exists("final") and any(f.endswith("Final_Report_12_07_2026.pdf") for f in os.listdir("final")):
+    w("## Final report and slides\n")
+    w("The final written report, the presentation slides, and the supporting text files (README, dependencies, data access, configuration, experimental results) are in `final/`. Figures are in `figures/` and are drawn by `tools/make_figures.py`.\n")
 
 # ---------- repo layout ----------
 w("## Repository layout\n")

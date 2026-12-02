@@ -59,6 +59,8 @@ ROUGE F1 x 100 with stemming. BERTScore F1 uses roberta-large without rescaling.
 
 > **Finding.** Selecting salient sentences (TF-IDF similarity to the training references, 760-word budget) instead of truncating the head of the call raised ROUGE-L from 28.15 to 32.34 *and* cut the share of summaries with an invented number from 76% to 53%. The numbers the references care about often sit past the first 1,024 tokens.
 
+![ROUGE-L and unsupported-number rate per system](figures/fig2_rouge_vs_support.png)
+
 <details><summary>Decoding grid (validation, 100 docs): longer outputs raise ROUGE-1 and lower ROUGE-2</summary>
 
 | min new tokens | length penalty | R-1 | R-2 | R-L | words |
@@ -89,6 +91,8 @@ ROUGE F1 x 100 with stemming. BERTScore F1 uses roberta-large without rescaling.
 
 > **Caveat.** The released FinBERT checkpoint was itself fine-tuned on Financial PhraseBank, so its row is not a clean held-out number. The TF-IDF model is the honest baseline; the fine-tuned model on our own split is the main result.
 
+![Sentiment macro-F1 in domain and held out](figures/fig4_sentiment_domain.png)
+
 ### Held-out check on FiQA headlines (never seen by any model)
 
 | Model | Accuracy | Macro-F1 |
@@ -113,6 +117,10 @@ A six-category rule tagger (earnings result, guidance, acquisition or merger, fi
 | management change | 6 |
 
 Tagger fires on 171 of 345 sentences; NER finds an organisation in 189. Manual review of 53 tagged sentences gives precision 0.57 overall (0.86 financing, 0.80 acquisition, 0.70 earnings, 0.40 contract and guidance, 0.17 management change); estimated recall 0.71.
+
+## Final report and slides
+
+The final written report, the presentation slides, and the supporting text files (README, dependencies, data access, configuration, experimental results) are in `final/`. Figures are in `figures/` and are drawn by `tools/make_figures.py`.
 
 ## Repository layout
 
@@ -166,6 +174,7 @@ All seeds are fixed at 42. Model weights are written to `runs/` and are not comm
 | 2026-11-26 | Long-input and decoding ablations: salient-sentence input halves unsupported numbers |
 | 2026-11-27 | Seed robustness and FiQA held-out check for the sentiment models |
 | 2026-11-28 | Add checkpoint memo builders and the three checkpoint reports |
+| 2026-12-01 | Final report, presentation slides, and reproducibility files |
 
 ## Team
 

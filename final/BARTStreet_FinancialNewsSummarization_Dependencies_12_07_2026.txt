@@ -1,0 +1,32 @@
+Team BART Street: Raima Arif, Sudarshan Sridhar, Firas Abueida
+CIS 511 Final Project: Domain-Specific Financial News Summarization and Aspect-Based Event Extraction
+
+ENVIRONMENT AND DEPENDENCIES
+
+Python            3.13 (tested on 3.13.9, Windows 11)
+GPU               NVIDIA GeForce RTX 5060 Laptop GPU, 8 GB, CUDA 12.8
+torch             2.11.0+cu128
+transformers      4.45 or newer
+accelerate        current release
+sentencepiece     current release
+huggingface_hub   current release
+scikit-learn      1.5 or newer
+pandas, numpy     current releases
+rouge-score       0.1.2
+bert-score        0.3.13
+matplotlib        3.10 (figures only)
+python-pptx       1.0 (slides only)
+pillow            current release
+
+Pretrained checkpoints (downloaded automatically from the Hugging Face Hub on first run)
+  facebook/bart-base        summarizer
+  ProsusAI/finbert          sentiment
+  dslim/bert-base-NER       company names
+  roberta-large             BERTScore
+
+Install
+  pip install torch --index-url https://download.pytorch.org/whl/cu128
+  pip install transformers accelerate sentencepiece huggingface_hub scikit-learn pandas numpy rouge-score bert-score matplotlib python-pptx pillow
+
+Runtime on the GPU above: FinBERT fine-tuning about 1 minute, BART fine-tuning about 4 minutes plus 2 minutes of
+test generation, BERTScore about 1 minute. CPU only works but is much slower.

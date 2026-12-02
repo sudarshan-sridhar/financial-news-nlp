@@ -1,0 +1,54 @@
+Team BART Street: Raima Arif, Sudarshan Sridhar, Firas Abueida
+CIS 511 Final Project: Domain-Specific Financial News Summarization and Aspect-Based Event Extraction
+
+MODEL CONFIGURATION, HYPERPARAMETERS AND SEEDS
+
+SUMMARIZATION (src/ectsum_bart.py, src/ectsum_bart_v2.py)
+  model                 facebook/bart-base (139M parameters)
+  input                 head truncation: first 1,024 tokens
+                        salient sentences: TF-IDF (1-2 grams, min_df 2, English stop words, sublinear tf) cosine similarity
+                        to the centroid of the training reference summaries; best sentences kept in original order up to 760 words
+  target length         128 tokens (truncated)
+  optimizer             AdamW, learning rate 3e-5, weight decay 0.01
+  schedule              linear warm-up over 6 percent of steps, then linear decay
+  batch                 2 with gradient accumulation 8 (effective 16)
+  epochs                2 (3 in the head_3ep ablation); best epoch by ROUGE-L on the first 100 validation calls
+  gradient clipping     1.0
+  precision             bfloat16 autocast
+  decoding              beam search, 4 beams, no_repeat_ngram_size 3, min_new_tokens 16, max_new_tokens 128, length_penalty 1.0
+  decoding grid         min_new_tokens in {16, 32, 48, 64} x length_penalty in {1.0, 1.5, 2.0}, scored on 100 validation calls
+  seed                  42
+  evaluation            ROUGE-1/2/L F1 with stemming (rouge-score); BERTScore F1 (roberta-large, no baseline rescaling)
+
+SENTIMENT (src/fpb_finbert.py)
+  model                 ProsusAI/finbert
+  max length            96 tokens
+  optimizer             AdamW, learning rate 2e-5, weight decay 0.01
+  schedule              linear warm-up over 10 percent of steps, then linear decay
+  batch                 16
+  epochs                3; best epoch by development macro-F1 (epoch 1 for every seed)
+  gradient clipping     1.0
+  seeds                 42, 1, 2
+  label mapping         ProsusAI/finbert order (positive, negative, neutral) mapped to (negative, neutral, positive)
+
+SENTIMENT BASELINE (src/fpb_stats_baseline.py)
+  features              TF-IDF, word 1-2 grams
+  classifier            logistic regression, class_weight balanced, seed 42
+
+EVENTS AND ENTITIES (src/event_rules.py)
+  event categories      earnings result, guidance, acquisition or merger, financing or share issue, contract or order, management change
+  method                regular-expression trigger patterns per category; money and percent pattern
+  entities              dslim/bert-base-NER with simple aggregation; ORG spans kept
+
+NUMBER-SUPPORT CHECK (src/factual_check.py)
+  normalisation         lower-case; remove thousands separators and quarter labels; "percent" and "%" to bare number;
+                        dollar sign removed; "N cents" to dollars; single digits without a decimal point ignored
+  rule                  a generated number is unsupported if its normalised form does not occur in the full transcript
+
+DATA SPLITS
+  ECTSum                released split, 1,681 / 249 / 495
+  Financial PhraseBank  75 percent agreement, duplicates removed, stratified 80/10/10, seed 42 (indices in data/fpb/split_seed42.json)
+  FiQA headlines        436 after de-duplication, test only, threshold 0.2 (and 0.1)
+
+HARDWARE
+  One NVIDIA RTX 5060 laptop GPU, 8 GB. Peak memory about 6 GB for BART training.
