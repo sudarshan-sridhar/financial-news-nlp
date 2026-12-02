@@ -18,3 +18,4 @@ __pycache__/
 # packaged submission (rebuilt by tools/package_submission.py)
 final/*Final_Submission*
 figures/_*
+final/*.mp4
