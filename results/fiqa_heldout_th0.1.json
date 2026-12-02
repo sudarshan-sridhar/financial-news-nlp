@@ -1,0 +1,88 @@
+{
+  "source": "pauri32/fiqa-2018 (FiQA 2018 task 1), headlines only, all splits, deduplicated",
+  "threshold": 0.1,
+  "n": 436,
+  "label_counts": {
+    "positive": 256,
+    "negative": 127,
+    "neutral": 53
+  },
+  "tfidf_logreg": {
+    "accuracy": 0.3257,
+    "macro_f1": 0.3059,
+    "per_class_f1": {
+      "negative": 0.2368,
+      "neutral": 0.237,
+      "positive": 0.4439
+    },
+    "confusion": [
+      [
+        18,
+        84,
+        25
+      ],
+      [
+        2,
+        41,
+        10
+      ],
+      [
+        5,
+        168,
+        83
+      ]
+    ]
+  },
+  "finbert_released": {
+    "accuracy": 0.6009,
+    "macro_f1": 0.5848,
+    "per_class_f1": {
+      "negative": 0.768,
+      "neutral": 0.3451,
+      "positive": 0.6414
+    },
+    "confusion": [
+      [
+        96,
+        21,
+        10
+      ],
+      [
+        11,
+        39,
+        3
+      ],
+      [
+        16,
+        113,
+        127
+      ]
+    ]
+  },
+  "finbert_finetuned": {
+    "accuracy": 0.4633,
+    "macro_f1": 0.4892,
+    "per_class_f1": {
+      "negative": 0.7042,
+      "neutral": 0.2911,
+      "positive": 0.4723
+    },
+    "confusion": [
+      [
+        75,
+        48,
+        4
+      ],
+      [
+        5,
+        46,
+        2
+      ],
+      [
+        6,
+        169,
+        81
+      ]
+    ]
+  }
+}
