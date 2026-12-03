@@ -8,3 +8,6 @@ pandas
 numpy
 rouge-score
 bert-score
+matplotlib
+python-pptx
+pillow
