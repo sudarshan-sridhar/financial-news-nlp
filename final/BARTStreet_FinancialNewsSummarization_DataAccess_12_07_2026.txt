@@ -14,7 +14,7 @@ DATA ACCESS AND PREPARATION
    Source   Malo et al. (2014), mirrored at https://huggingface.co/datasets/takala/financial_phrasebank,
             licence CC BY-NC-SA 3.0 (non-commercial)
    Files    sentences_50agree.csv, sentences_66agree.csv, sentences_75agree.csv, sentences_allagree.csv
-   Rebuild  python code/src/fpb_download.py data/fpb
+   Rebuild  python src/fpb_download.py data/fpb
    Used     sentences_75agree.csv (3,453 sentences; 5 exact duplicates removed, leaving 3,448)
    Split    data/fpb/split_seed42.json holds the row indices: 2,758 train / 345 dev / 345 test (stratified, seed 42)
 

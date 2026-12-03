@@ -11,11 +11,7 @@ os.makedirs(OUT)
 # top-level deliverables, already named to the course convention
 for f in sorted(os.listdir("final")):
     p = os.path.join("final", f)
-    if os.path.isfile(p) and f.startswith("BARTStreet_") and not f.endswith(".zip"): shutil.copy2(p, OUT)
-# runnable code
-for sub in ["src", "tools"]:
-    shutil.copytree(sub, os.path.join(OUT, "code", sub), ignore=shutil.ignore_patterns("__pycache__", "build_readme.py"))
-shutil.copy2("requirements.txt", os.path.join(OUT, "code"))
+    if os.path.isfile(p) and f.startswith("BARTStreet_") and not f.endswith((".zip", ".pdf")): shutil.copy2(p, OUT)   # one report format (Word) and one slide format (pptx)
 # results and figures
 shutil.copytree("results", os.path.join(OUT, "results"))
 shutil.copytree("figures", os.path.join(OUT, "figures"), ignore=shutil.ignore_patterns("_*"))
