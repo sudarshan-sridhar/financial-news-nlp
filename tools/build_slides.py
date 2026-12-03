@@ -134,7 +134,7 @@ stat(s, 8.2, 4.9, 4.4, "97.6%", "of transcripts exceed 1,024 words", h=1.7)
 
 # 5 Pipeline
 s = slide("A two-stage pipeline, with a simple baseline at every step",
-          "SUDARSHAN. Here is the full pipeline. Stage one is summarization. Because the call is too long, we first choose what goes into the model. The simple way is to cut after the first 1,024 tokens. Our better way is salient-sentence selection: we score every sentence by how similar it is to the training summaries and keep the best 760 words in their original order. BART-base is then fine-tuned to write the bullets. We score the output two ways: ROUGE and BERTScore for overlap, and our own check that every number in the summary really appears in the transcript. Stage two takes single financial sentences. FinBERT gives the sentiment, and a rule tagger with a named-entity model gives the event type and the company.")
+          "SUDARSHAN. The pipeline has two stages. Stage one is summarization. Because the call is too long, we first choose what goes into the model. The simple way is to cut after the first 1,024 tokens. Our better way is salient-sentence selection: we score every sentence by how similar it is to the training summaries and keep the best 760 words in their original order. BART-base is then fine-tuned to write the bullets. We score the output two ways: ROUGE and BERTScore for overlap, and our own check that every number in the summary really appears in the transcript. Stage two takes single financial sentences. FinBERT gives the sentiment, and a rule tagger with a named-entity model gives the event type and the company.")
 picture(s, "figures/fig6_pipeline.png", 0.7, 1.7, w=11.9, h=4.2)
 text(s, 0.7, 6.05, 11.9, 0.7, "Baselines: Lead-4 and TF-IDF sentence selection for summaries; majority class and TF-IDF with logistic regression for sentiment.", size=17, color=INK)
 
@@ -166,7 +166,7 @@ bullets(s, 0.7, 5.65, 11.9, 1.2, [
 
 # 8 Invented numbers
 s = slide("ROUGE hides a problem: most summaries contain invented numbers",
-          "SUDARSHAN. This is the most important slide. We checked every number in every generated summary against the full transcript. On the left is ROUGE, which looks great. On the right is the share of summaries with at least one number that is nowhere in the call. For the first BART model that is 76 percent. Forcing longer outputs pushes it to 95 percent. The salient-sentence model brings it down to 53 percent, so it is better on quality and on faithfulness at the same time. But half is still far too many for finance. Firas will now cover sentiment and events.")
+          "SUDARSHAN. We checked every number in every generated summary against the full transcript. On the left is ROUGE, which looks great. On the right is the share of summaries with at least one number that is nowhere in the call. For the first BART model that is 76 percent. Forcing longer outputs pushes it to 95 percent. The salient-sentence model brings it down to 53 percent, so it is better on quality and on faithfulness at the same time. But half is still far too many for finance. Firas will now cover sentiment and events.")
 picture(s, "figures/fig2_rouge_vs_support.png", 0.7, 1.7, w=11.9, h=4.25)
 text(s, 0.7, 6.1, 11.9, 0.7, "Salient-sentence input improves quality and cuts summaries with an unsupported number from 76% to 53%.", size=18, color=BLUE, bold=True)
 
@@ -191,7 +191,7 @@ text(s, 8.6, 5.8, 4.0, 0.9, "Tagger fires on 171 of 345 test sentences.", size=1
 
 # 11 Error analysis
 s = slide("Error analysis: models copy the pattern of their training data",
-          "FIRAS, then SUDARSHAN. Why do these errors happen? ECTSum references follow a fixed wire template: company reports earnings per share, revenue versus the analyst estimate. BART learned the template and fills it in even when it does not have the facts. The phrase 'refinitiv ibes estimate' appears in 254 of its outputs and in zero transcripts, so every one of those estimates is invented. And 113 summaries give earnings per share as 59 cents, a number the model simply memorized. The example shows the fix at work: with the head cut the model writes 69 cents; with salient input it finds the real 82 cents, because that sentence was beyond the cut. For sentiment, the remaining errors are about what a number means: costs fell is good news, a loss that widened is bad news, and the model reads the verb, not the meaning.")
+          "FIRAS, then SUDARSHAN. Why do these errors happen? ECTSum references follow a fixed wire template: company reports earnings per share, revenue versus the analyst estimate. BART learned the template and fills it in even when it does not have the facts. The phrase 'refinitiv ibes estimate' appears in 254 of its outputs and in zero transcripts, so every one of those estimates is invented. And 113 summaries give earnings per share as 59 cents, a number the model simply memorized. The example shows the fix at work: with the head cut the model writes 69 cents; with salient input it finds the real 82 cents, because that sentence was beyond the cut. For sentiment, the remaining errors are about what a number means: costs fell is good news, a loss that widened is bad news, and the model goes by the verb and misses the meaning.")
 text(s, 0.7, 1.75, 6.0, 0.4, "Summarization", size=20, color=BLUE, bold=True)
 bullets(s, 0.7, 2.3, 6.0, 2.3, [
     "\"refinitiv ibes estimate\" appears in 254 of 495 outputs and in none of the transcripts",
@@ -210,7 +210,7 @@ bullets(s, 7.2, 4.95, 5.4, 1.8, [
 
 # 12 Limitations
 s = slide("Limitations and responsible use",
-          "SUDARSHAN. We want to be direct about the limits. Even our best summarizer puts an unsupported number in about half of its summaries, and they read like real headlines, so this must not be used without a human check. ROUGE rewards the template, and some references contain estimates that are not in the call at all. Our data is narrow: US earnings calls and older Nordic news labelled from an investor's point of view, where layoffs can count as positive. And our manual reviews are small samples done by the team, so those figures are estimates.")
+          "SUDARSHAN. Now the limits. Even our best summarizer puts an unsupported number in about half of its summaries, and they read like real headlines, so this must not be used without a human check. ROUGE rewards the template, and some references contain estimates that are not in the call at all. Our data is narrow: US earnings calls and older Nordic news labelled from an investor's point of view, where layoffs can count as positive. And our manual reviews are small samples done by the team, so those figures are estimates.")
 rows = [("Factual reliability", "About half of the best model's summaries still contain an unsupported number. Not fit for use without a human check."),
         ("Evaluation", "ROUGE rewards the wire template; 64 references contain estimates that are not in the transcript."),
         ("Data and bias", "US earnings calls (2019 to 2022) and older Nordic news labelled from an investor's view; other markets are not covered."),
